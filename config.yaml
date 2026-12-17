@@ -137,7 +137,7 @@ color_localize:
   synthetic_confidence: 0.5       # placeholder confidence given to a detection synthesized from the colour blob
 
 detection:
-  model: yolo11x_swimmer_finetuned_v1.pt  # yolo11x fine-tuned on 196 hand-reviewed frames from 8 training clips. Measured on the 4 clips held out of training entirely (P010/P023/P007/P027): hit rate 66.2% -> 99.4%, mean confidence 0.219 -> 0.302, consistent across all four. Previously plain yolo11x.pt, itself an upgrade over yolo11m.pt. NOTE: *.pt is gitignored, so a fresh clone will not have this file -- rebuild it with scripts/finetune_train.py (then copy best.pt to this name at the project root), or set this back to yolo11x.pt to run on the pretrained detector.
+  model: yolo11x_swimmer_finetuned_v1.pt  # yolo11x fine-tuned on 196 hand-reviewed frames from 8 training clips. Measured on the 4 clips held out of training entirely (P010/P023/P007/P027): hit rate 66.2% -> 99.4%, mean confidence 0.219 -> 0.302, consistent across all four. Previously plain yolo11x.pt, itself an upgrade over yolo11m.pt. Stored in Git LFS. Run git lfs pull after cloning if needed.
   # Low on purpose: ByteTrack is designed to use low-confidence detections
   # for track recovery (its own track_high_thresh/track_low_thresh below do
   # that filtering), so this should sit at or below track_low_thresh, not

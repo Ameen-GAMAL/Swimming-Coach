@@ -53,10 +53,9 @@ time budget, not 5 minutes:
 
 This is a research pipeline running several ML models per frame on full
 4K source video, not a production-tuned service — the times above are
-measured, not estimated. First run of any stage also downloads its model
-checkpoints (`yolo11x.pt` ~110MB for detection, `yolo11m-pose.pt` ~40MB
-for pose) from Ultralytics' GitHub releases — needs internet access once,
-cached locally after.
+measured, not estimated. Install Git LFS and run `git lfs install` before cloning to download
+the fine-tuned detector (114 MB). For an existing clone, run `git lfs pull`.
+The first pose run downloads `yolo11m-pose.pt` (~40 MB) from Ultralytics.
 
 ## Getting the code and data running (for a new teammate)
 
@@ -201,9 +200,8 @@ python -c "import torch; print(torch.cuda.is_available())"
   code needs this package but doesn't declare it, and its own auto-updater
   can install it into the wrong Python environment. Fix directly:
   `.venv\Scripts\python.exe -m pip install lap`
-- **First run of any stage downloads a model** (`yolo11x.pt` ~110MB for
-  detection, `yolo11m-pose.pt` ~40MB for pose, from Ultralytics' GitHub
-  releases) — needs internet access once; cached locally after that.
+- **Model downloads** require internet access for the initial Git LFS pull
+  and the first use of the stock pose model.
 - **Run stages as a module** (`-m src.calibrate`, not
   `src\calibrate.py` directly) — the plain script path won't resolve the
   `src.profiling` import.
@@ -490,11 +488,11 @@ measurement. Two more, found while building detection/tracking (Phase 4):
     camera keeps pace and off by roughly half a metre over 40 m when it
     doesn't (P012). Absolute position along the pool is not read yet.
 
-12. **The fine-tuned detector's weights are not in git** (`*.pt` is
-    ignored). A fresh clone stops at detection with a message saying so:
-    copy `yolo11x_swimmer_finetuned_v1.pt` into the project root, rebuild it
-    with `scripts/finetune_train.py`, or set `detection.model` to
-    `yolo11x.pt` to run on the stock detector.
+12. **The fine-tuned detector uses Git LFS.** If
+    `yolo11x_swimmer_finetuned_v1.pt` is a small text pointer, install Git LFS,
+    run `git lfs install` and then `git lfs pull` in the repository.
+    The full file is 114,364,306 bytes. To use the stock detector instead,
+    set `detection.model` to `yolo11x.pt`.
 
 ## Deferred (explicitly out of scope, not built)
 
